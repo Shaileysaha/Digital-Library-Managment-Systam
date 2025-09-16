@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Library Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        } 
+
+        .container {
+            background: #fff;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 16px;
+            font-size: 2.5rem;
+            font-weight: 300;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            margin: 16px auto 0;
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            color: #6c757d;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .features {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .features h2 {
+            color: #495057;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .features ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 8px 16px;
+        }
+
+        .features li {
+            color: #2c3e50;
+        }
+
+        .notice {
+            text-align: center;
+            color: #6c757d;
+            margin-top: 14px;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container fade-in">
+        <h1>📚 Library Management System</h1>
+        <p class="subtitle">Simple, fast, and offline-ready book tracking in your browser.</p>
+
+        <div class="stats" id="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalBooks">0</div>
+                <div class="stat-label">Total Books</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="availableBooks">0</div>
+                <div class="stat-label">Available</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="issuedBooks">0</div>
+                <div class="stat-label">Issued</div>
+            </div>
+        </div>
+
+        <div class="cta">
+            <a class="btn btn-primary" href="library.html">▶️ Open Library</a>
+            <button class="btn btn-secondary" id="resetData">🗑️ Clear Sample Data</button>
+        </div>
+
+        <div class="features">
+            <h2>What you can do</h2>
+            <ul>
+                <li>➕ Add, ✏️ edit, and 🗑️ delete books</li>
+                <li>📤 Issue and 📥 return with borrower tracking</li>
+                <li>🔍 Search by title, author, or type</li>
+                <li>📊 Live stats with local storage</li>
+            </ul>
+            <p class="notice">All data is stored locally on your device. No internet required.</p>
+        </div>
+    </div>
+
+    <script>
+        (function initHome() {
+            function getLibrary() {
+                try {
+                    const raw = localStorage.getItem('libraryData');
+                    return raw ? JSON.parse(raw) : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function updateStats() {
+                const library = getLibrary();
+                const total = library.length;
+                const issued = library.filter(function(b) { return !!b.issued; }).length;
+                const available = total - issued;
+                document.getElementById('totalBooks').textContent = total;
+                document.getElementById('availableBooks').textContent = available;
+                document.getElementById('issuedBooks').textContent = issued;
+            }
+
+            function maybeSeedSampleData() {
+                const library = getLibrary();
+                if (library.length === 0) {
+                    const sample = [
+                        { id: 1, title: 'The Alchemist', author: 'Paulo Coelho', genre: 'English', description: 'A journey of self-discovery.', issued: false, issuedTo: '', issuedDate: null, addedDate: new Date().toISOString() },
+                        { id: 2, title: 'Godaan', author: 'Munshi Premchand', genre: 'Hindi', description: 'Classic Hindi literature.', issued: true, issuedTo: 'Aarav', issuedDate: new Date().toISOString(), addedDate: new Date().toISOString() }
+                    ];
+                    localStorage.setItem('libraryData', JSON.stringify(sample));
+                }
+            }
+
+            document.getElementById('resetData').addEventListener('click', function() {
+                if (confirm('Clear all library data from this device?')) {
+                    localStorage.removeItem('libraryData');
+                    updateStats();
+                    alert('Data cleared. You can add new books from the library page.');
+                }
+            });
+
+            // Seed only for first visit to make the home more illustrative
+            maybeSeedSampleData();
+            updateStats();
+        })();
+    </script>
+</body>
+</html>
+

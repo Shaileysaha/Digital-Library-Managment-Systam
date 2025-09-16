@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Library Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 32px;
+            font-size: 2.5rem;
+            font-weight: 300;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            margin: 16px auto 0;
+            border-radius: 2px;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            border: 1px solid #e9ecef;
+        }
+
+        .form-section h2 {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            font-weight: 500;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #495057;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        input, select, textarea {
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.875rem;
+        }
+
+        .book-list {
+            margin-top: 32px;
+        }
+
+        .book-list h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            font-weight: 400;
+        }
+
+        .book-item {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .book-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .book-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .book-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+
+        .book-author {
+            color: #6c757d;
+            font-size: 1rem;
+        }
+
+        .book-details {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 8px 16px;
+            margin-bottom: 16px;
+        }
+
+        .book-details strong {
+            color: #495057;
+            font-weight: 500;
+        }
+
+        .book-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-available {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-issued {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .search-section {
+            margin-bottom: 24px;
+        }
+
+        .search-input {
+            position: relative;
+        }
+
+        .search-input input {
+            padding-left: 40px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 12px;
+            width: 80%;
+            max-width: 500px;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: black;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .book-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .book-actions {
+                justify-content: flex-start;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Library Management System</h1>
+        
+        <div class="stats" id="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalBooks">0</div>
+                <div class="stat-label">Total Books</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="availableBooks">0</div>
+                <div class="stat-label">Available</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="issuedBooks">0</div>
+                <div class="stat-label">Issued</div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>Add New Book</h2>
+            <form id="addBookForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookId">Book ID:</label>
+                        <input type="number" id="bookId" required min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookTitle">Book Name:</label>
+                        <input type="text" id="bookTitle" required placeholder="Enter book name">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookAuthor">Author:</label>
+                        <input type="text" id="bookAuthor" required placeholder="Enter author name">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookGenre">Book Type:</label>
+                        <select id="bookGenre">
+                            <option value="">Select Book Type</option>
+                            <option value="Hindi">Hindi</option>
+                            <option value="English">English</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label for="bookDescription">Description (Optional):</label>
+                    <textarea id="bookDescription" rows="3" placeholder="Enter book description"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    ➕ Add Book
+                </button>
+            </form>
+        </div>
+
+        <div class="search-section">
+            <div class="search-input">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search books by name, author, or book type...">
+            </div>
+        </div>
+
+        <div class="book-list" id="bookList"></div>
+    </div>
+
+    <!-- Issue Book Modal -->
+    <div id="issueModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Issue Book</h2>
+            <p id="issueBookInfo"></p>
+            <input type="text" id="borrowerName" placeholder="Enter borrower name" required>
+            <br><br>
+            <button class="btn btn-success" onclick="libraryManager.confirmIssue()">Issue Book</button>
+            <button class="btn btn-secondary" onclick="libraryManager.closeModal()">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        // Library Management System
+        class LibraryManager {
+            constructor() {
+                this.library = this.loadFromStorage();
+                this.currentEditId = null;
+                this.searchTerm = '';
+                this.currentIssueId = null;
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.renderBooks();
+                this.updateStats();
+            }
+
+            bindEvents() {
+                // Add book form
+                document.getElementById('addBookForm').addEventListener('submit', (e) => this.handleAddBook(e));
+                
+                // Search functionality
+                document.getElementById('searchInput').addEventListener('input', (e) => this.handleSearch(e));
+                
+                // Modal close events
+                document.querySelector('.close').addEventListener('click', () => this.closeModal());
+                window.addEventListener('click', (e) => {
+                    if (e.target === document.getElementById('issueModal')) {
+                        this.closeModal();
+                    }
+                });
+            }
+
+            loadFromStorage() {
+                const stored = localStorage.getItem('libraryData');
+                return stored ? JSON.parse(stored) : [];
+            }
+
+            saveToStorage() {
+                localStorage.setItem('libraryData', JSON.stringify(this.library));
+            }
+
+            validateBook(bookData) {
+                const errors = [];
+                
+                if (!bookData.title || bookData.title.trim().length < 2) {
+                    errors.push('Title must be at least 2 characters long');
+                }
+                
+                if (!bookData.author || bookData.author.trim().length < 2) {
+                    errors.push('Author must be at least 2 characters long');
+                }
+                
+                if (!bookData.id || bookData.id <= 0) {
+                    errors.push('Book ID must be a positive number');
+                }
+                
+                // Check for duplicate ID
+                const existingBook = this.library.find(book => 
+                    book.id == bookData.id && book.id !== this.currentEditId
+                );
+                if (existingBook) {
+                    errors.push('Book ID already exists');
+                }
+
+                return errors;
+            }
+
+            handleAddBook(e) {
+                e.preventDefault();
+                
+                const bookData = {
+                    id: parseInt(document.getElementById('bookId').value),
+                    title: document.getElementById('bookTitle').value.trim(),
+                    author: document.getElementById('bookAuthor').value.trim(),
+                    genre: document.getElementById('bookGenre').value || 'Hindi',
+                    description: document.getElementById('bookDescription').value.trim(),
+                    issued: false,
+                    issuedTo: '',
+                    issuedDate: null,
+                    addedDate: new Date().toISOString()
+                };
+
+                const errors = this.validateBook(bookData);
+                if (errors.length > 0) {
+                    this.showNotification(errors.join('<br>'), 'error');
+                    return;
+                }
+
+                if (this.currentEditId) {
+                    // Edit existing book
+                    const index = this.library.findIndex(book => book.id === this.currentEditId);
+                    if (index !== -1) {
+                        this.library[index] = { ...this.library[index], ...bookData };
+                        this.showNotification('Book updated successfully!', 'success');
+                    }
+                    this.currentEditId = null;
+                    document.querySelector('#addBookForm button').innerHTML = '➕ Add Book';
+                } else {
+                    // Add new book
+                    this.library.push(bookData);
+                    this.showNotification('Book added successfully!', 'success');
+                }
+
+                this.saveToStorage();
+                this.renderBooks();
+                this.updateStats();
+                e.target.reset();
+            }
+
+            handleSearch(e) {
+                this.searchTerm = e.target.value.toLowerCase();
+                this.renderBooks();
+            }
+
+            getFilteredBooks() {
+                if (!this.searchTerm) return this.library;
+                
+                return this.library.filter(book => 
+                    book.title.toLowerCase().includes(this.searchTerm) ||
+                    book.author.toLowerCase().includes(this.searchTerm) ||
+                    book.genre.toLowerCase().includes(this.searchTerm)
+                );
+            }
+
+            renderBooks() {
+                const bookList = document.getElementById('bookList');
+                const filteredBooks = this.getFilteredBooks();
+                
+                if (filteredBooks.length === 0) {
+                    const emptyMessage = this.searchTerm ? 
+                        `<div class="empty-state">
+                            <div>🔍</div>
+                            <h3>No books found</h3>
+                            <p>No books match your search criteria</p>
+                        </div>` :
+                        `<div class="empty-state">
+                            <div>📚</div>
+                            <h3>No books in library</h3>
+                            <p>Add your first book to get started</p>
+                        </div>`;
+                    bookList.innerHTML = emptyMessage;
+                    return;
+                }
+
+                const booksHtml = filteredBooks.map(book => this.createBookHTML(book)).join('');
+                bookList.innerHTML = `<h2>Books (${filteredBooks.length})</h2>${booksHtml}`;
+            }
+
+            createBookHTML(book) {
+                const statusClass = book.issued ? 'status-issued' : 'status-available';
+                const statusText = book.issued ? 'Issued' : 'Available';
+                
+                return `
+                    <div class="book-item fade-in">
+                        <div class="book-header">
+                            <div>
+                                <div class="book-title">${this.escapeHtml(book.title)}</div>
+                                <div class="book-author">by ${this.escapeHtml(book.author)}</div>
+                            </div>
+                            <span class="status-badge ${statusClass}">${statusText}</span>
+                        </div>
+                        
+                        <div class="book-details">
+                            <strong>ID:</strong> <span>${book.id}</span>
+                            <strong>Book Type:</strong> <span>${this.escapeHtml(book.genre)}</span>
+                            ${book.description ? `<strong>Description:</strong> <span>${this.escapeHtml(book.description)}</span>` : ''}
+                            ${book.issued && book.issuedTo ? `<strong>Issued to:</strong> <span>${this.escapeHtml(book.issuedTo)}</span>` : ''}
+                            ${book.issuedDate ? `<strong>Issued on:</strong> <span>${new Date(book.issuedDate).toLocaleDateString()}</span>` : ''}
+                        </div>
+                        
+                        <div class="book-actions">
+                            ${!book.issued ? 
+                                `<button class="btn btn-success btn-sm" onclick="libraryManager.issueBook(${book.id})">
+                                    📤 Issue Book
+                                </button>` :
+                                `<button class="btn btn-secondary btn-sm" onclick="libraryManager.returnBook(${book.id})">
+                                    📥 Return Book
+                                </button>`
+                            }
+                            <button class="btn btn-secondary btn-sm" onclick="libraryManager.editBook(${book.id})">
+                                ✏️ Edit
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="libraryManager.deleteBook(${book.id})">
+                                🗑️ Delete
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            issueBook(bookId) {
+                const book = this.library.find(b => b.id === bookId);
+                if (!book) return;
+
+                this.currentIssueId = bookId;
+                document.getElementById('issueBookInfo').innerHTML = 
+                    `<strong>${this.escapeHtml(book.title)}</strong> by ${this.escapeHtml(book.author)}`;
+                document.getElementById('borrowerName').value = '';
+                document.getElementById('issueModal').style.display = 'block';
+            }
+
+            confirmIssue() {
+                const borrower = document.getElementById('borrowerName').value.trim();
+                if (!borrower) {
+                    this.showNotification('Please enter a borrower name', 'error');
+                    return;
+                }
+
+                const book = this.library.find(b => b.id === this.currentIssueId);
+                if (book) {
+                    book.issued = true;
+                    book.issuedTo = borrower;
+                    book.issuedDate = new Date().toISOString();
+                    this.saveToStorage();
+                    this.renderBooks();
+                    this.updateStats();
+                    this.showNotification(`Book issued to ${borrower}`, 'success');
+                }
+                this.closeModal();
+            }
+
+            returnBook(bookId) {
+                const book = this.library.find(b => b.id === bookId);
+                if (!book) return;
+
+                if (confirm(`Return "${book.title}"?`)) {
+                    book.issued = false;
+                    book.issuedTo = '';
+                    book.issuedDate = null;
+                    this.saveToStorage();
+                    this.renderBooks();
+                    this.updateStats();
+                    this.showNotification('Book returned successfully', 'success');
+                }
+            }
+
+            editBook(bookId) {
+                const book = this.library.find(b => b.id === bookId);
+                if (!book) return;
+
+                this.currentEditId = bookId;
+                
+                // Populate form with book data
+                document.getElementById('bookId').value = book.id;
+                document.getElementById('bookTitle').value = book.title;
+                document.getElementById('bookAuthor').value = book.author;
+                document.getElementById('bookGenre').value = book.genre;
+                document.getElementById('bookDescription').value = book.description || '';
+                
+                // Change button text
+                document.querySelector('#addBookForm button').innerHTML = '💾 Update Book';
+                
+                // Scroll to form
+                document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            deleteBook(bookId) {
+                const book = this.library.find(b => b.id === bookId);
+                if (!book) return;
+
+                if (confirm(`Are you sure you want to delete "${book.title}"?`)) {
+                    this.library = this.library.filter(b => b.id !== bookId);
+                    this.saveToStorage();
+                    this.renderBooks();
+                    this.updateStats();
+                    this.showNotification('Book deleted successfully', 'success');
+                }
+            }
+
+            updateStats() {
+                const totalBooks = this.library.length;
+                const availableBooks = this.library.filter(book => !book.issued).length;
+                const issuedBooks = this.library.filter(book => book.issued).length;
+
+                document.getElementById('totalBooks').textContent = totalBooks;
+                document.getElementById('availableBooks').textContent = availableBooks;
+                document.getElementById('issuedBooks').textContent = issuedBooks;
+            }
+
+            closeModal() {
+                document.getElementById('issueModal').style.display = 'none';
+                this.currentIssueId = null;
+            }
+
+            showNotification(message, type = 'info') {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = `notification notification-${type}`;
+                notification.innerHTML = message;
+                
+                // Add styles
+                Object.assign(notification.style, {
+                    position: 'fixed',
+                    top: '20px',
+                    right: '20px',
+                    padding: '16px 24px',
+                    borderRadius: '8px',
+                    color: 'white',
+                    fontWeight: '500',
+                    zIndex: '1000',
+                    maxWidth: '400px',
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                    transform: 'translateX(100%)',
+                    transition: 'transform 0.3s ease'
+                });
+
+                // Set background color based on type
+                const colors = {
+                    success: '#28a745',
+                    error: '#dc3545',
+                    info: '#17a2b8',
+                    warning: '#ffc107'
+                };
+                notification.style.backgroundColor = colors[type] || colors.info;
+
+                document.body.appendChild(notification);
+
+                // Animate in
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 100);
+
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(100%)';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 300);
+                }, 3000);
+            }
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+        }
+
+        // Initialize the library manager
+        const libraryManager = new LibraryManager();
+    </script>
+</body>
+</html>
